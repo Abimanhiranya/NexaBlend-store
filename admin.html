@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin | NexaBlend</title><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+<body><header class="top"><a class="brand" href="index.html">NEXABLEND <span>ADMIN</span></a><a class="admin-link" href="index.html">Storefront</a></header>
+<main class="admin-wrap"><h1>Admin dashboard</h1><p class="muted">Sign in with the admin account created in Supabase Authentication.</p>
+<section id="login-panel" class="panel"><h2>Admin login</h2><form id="login-form"><label>Email<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button>Sign in</button></form><p id="login-msg" class="notice"></p></section>
+<section id="dashboard" hidden><div class="row between"><h2>Products</h2><button id="logout" class="secondary">Sign out</button></div>
+<form id="product-form" class="panel"><h3 id="form-title">Add product</h3><input type="hidden" id="product-id">
+<label>Product name<input id="name" required maxlength="100"></label><label>Description<input id="description" maxlength="500"></label>
+<div class="two"><label>Price (LKR)<input id="price" type="number" min="0" step="0.01" required></label><label>Stock<input id="stock" type="number" min="0" step="1" value="0" required></label></div>
+<label>Category<input id="cat" required placeholder="e.g. Electronics"></label><label>Product photo<input id="photo" type="file" accept="image/*"></label><label>Or image URL<input id="image-url" type="url" placeholder="https://…"></label>
+<label class="check-label"><input id="active" type="checkbox" checked> Show product in store</label><button id="save-product">Save product</button><button type="button" id="cancel-edit" class="secondary" hidden>Cancel edit</button><p id="product-msg" class="notice"></p></form>
+<div id="admin-products" class="admin-list"></div><h2>Customer orders</h2><div id="orders" class="admin-list"></div>
+</section></main><script src="config.js"></script><script src="admin.js"></script></body></html>
