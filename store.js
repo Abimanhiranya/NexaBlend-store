@@ -9,7 +9,7 @@
  function render(){
   const q=$("search").value.toLowerCase(), c=$("category").value;
   const shown=products.filter(p=>(p.name||"").toLowerCase().includes(q)&&(!c||(p.categories?.name||"Other")===c));
-  $("products").innerHTML=shown.length?shown.map(p=>`<article class="card"><img src="${esc(p.image_url||"")}" alt="${esc(p.name)}" onerror="this.style.display='none'"><div class="card-body"><small>${esc(p.categories?.name||"Other")}</small><h3>${esc(p.name)}</h3><strong>${money(p.price)}</strong><p class="muted">${Number(p.stock)>0?`In stock: ${p.stock}`:"Out of stock"}</p><button data-add="${p.id}" ${Number(p.stock)<=0?"disabled":""}>Add to cart</button></div></article>`).join(""):'<p class="muted">No products found.</p>';
+  $("products").innerHTML=shown.length?shown.map(p=>`<article class="card"><img src="${esc(p.image_url||"")}" alt="${esc(p.name)}" onerror="this.style.display='none'"><div class="card-body"><small>${esc(p.categories?.name||"Other")}</small><h3>${esc(p.name)}</h3><p class="muted">${esc(p.description || "")}</p><strong>>${money(p.price)}</strong><p class="muted">${Number(p.stock)>0?`In stock: ${p.stock}`:"Out of stock"}</p><button data-add="${p.id}" ${Number(p.stock)<=0?"disabled":""}>Add to cart</button></div></article>`).join(""):'<p class="muted">No products found.</p>';
   $("cart-count").textContent=cart.reduce((s,x)=>s+x.qty,0)+" items";
   $("cart-items").innerHTML=cart.length?cart.map(x=>`<div class="cart-line">${esc(x.name)} × ${x.qty} <button class="tiny secondary" data-remove="${x.id}">Remove</button></div>`).join(""):"Your cart is empty.";
   $("cart-total").textContent="Total: "+money(cart.reduce((s,x)=>s+x.price*x.qty,0));
