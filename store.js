@@ -35,7 +35,11 @@
   if(error){alert("Could not save order: "+error.message);return;}
   const lines=cart.map(x=>`${x.name} x ${x.qty} = ${money(x.price*x.qty)}`).join("\n");
   const msg=`Hello NexaBlend Deal & Drop!\nName: ${customer_name}\nPhone: ${phone}\nAddress: ${address}\nOrder:\n${lines}\nTotal: ${money(total)}`;
-  window.open(`https://wa.me/${cfg.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");cart=[];render();alert("Order saved. WhatsApp will open to send the order details.");
- });
+  const waUrl = `https://wa.me/94712230413?text=${encodeURIComponent(msg)}`;
+window.location.href = waUrl;
+cart = [];
+render();
+alert("Order saved. Press Send in WhatsApp to send your order.");
+});
  load();
 })();
