@@ -9,7 +9,7 @@
 <label>Product name<input id="name" required maxlength="100"></label><label>Description<input id="description" maxlength="500"></label>
 <div class="two"><label>Price (LKR)<input id="price" type="number" min="0" step="0.01" required></label><label>Stock<input id="stock" type="number" min="0" step="1" value="0" required></label></div>
 <label>Category<input id="cat" required placeholder="e.g. Electronics"></label><label for="photo">Product photo</label>
-<input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"></label><label>Or image URL<input id="image-url" type="url" placeholder="https://…"></label>
+<input id="photo" name="photo" type="file" accept="image/*"></label><label>Or image URL<input id="image-url" type="url" placeholder="https://…"></label>
 <label class="check-label"><input id="active" type="checkbox" checked> Show product in store</label><button id="save-product">Save product</button><button type="button" id="cancel-edit" class="secondary" hidden>Cancel edit</button><p id="product-msg" class="notice"></p></form>
 <div id="admin-products" class="admin-list"></div><h2>Customer orders</h2><div id="orders" class="admin-list"></div>
 </section></main><script src="config.js"></script><script src="admin.js"></script></body></html>
