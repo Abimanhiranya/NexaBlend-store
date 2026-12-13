@@ -36,7 +36,7 @@
   const lines=cart.map(x=>`${x.name} x ${x.qty} = ${money(x.price*x.qty)}`).join("\n");
   const msg=`Hello NexaBlend Deal & Drop!\nName: ${customer_name}\nPhone: ${phone}\nAddress: ${address}\nOrder:\n${lines}\nTotal: ${money(total)}`;
   const waUrl = `https://wa.me/94712230413?text=${encodeURIComponent(msg)}`;
-window.location.href = waUrl;
+window.location.href = "whatsapp://send?phone=94712230413&text=" + encodeURIComponent(msg);
 cart = [];
 render();
 alert("Order saved. Press Send in WhatsApp to send your order.");
