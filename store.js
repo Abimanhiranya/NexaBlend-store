@@ -22,7 +22,7 @@
 <p class="muted">${Number(p.stock)>0?`In stock: ${p.stock}`:"Out of stock"}</p>
 <button data-add="${p.id}" ${Number(p.stock)<=0?"disabled":""}>Add to cart</button>
 </div>
-</article>`).join(""):'<p class="muted">No products found.</p>';<p class="muted">No products found.</p>';
+</article>`).join(""):'<p class="muted">No products found.</p>';
   $("cart-count").textContent=cart.reduce((s,x)=>s+x.qty,0)+" items";
   $("cart-items").innerHTML=cart.length?cart.map(x=>`<div class="cart-line">${esc(x.name)} × ${x.qty} <button class="tiny secondary" data-remove="${x.id}">Remove</button></div>`).join(""):"Your cart is empty.";
   $("cart-total").textContent="Total: "+money(cart.reduce((s,x)=>s+x.price*x.qty,0));
