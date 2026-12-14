@@ -34,15 +34,15 @@
 
   const {data,error}=await db
    .from("products")
-   .select("*")
+   .select("*,categories(name)")
    .eq("active",true)
    .order("created_at",{ascending:false});
 
   if(error) throw error;
 
   products=data||[];
-  const cats=[...new Set(products.map(p=>"Other"))];
-  $("category").innerHTML='<option value="">All categories</option>';
+  const cats=[...new Set(products.map(p=>p.categories?.name||"Other"))].sort();
+  $("category").innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
   render();
 
  } catch(error) {
