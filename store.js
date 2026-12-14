@@ -31,7 +31,62 @@
  try {
   $("products").textContent="Loading products...";
   if(!db) throw new Error("Supabase connection is not ready.");
+  const customer_name = prompt("Your full name:");
+  if (!customer_name?.trim()) return;
 
+  const phone = prompt("Your contact phone number:");
+  if (!phone?.trim()) return;
+
+  const address = prompt("Delivery address:");
+  if (!address?.trim()) return;
+
+  const total = cart.reduce((s,x) => s+x.price*x.qty,0);
+
+  const items = cart.map(x => ({
+   product_id: x.id,
+   name: x.name,
+   price: x.price,
+   quantity: x.qty
+  }));
+
+  const {error} = await db.from("orders").insert({
+   customer_name: customer_name.trim(),
+   phone: phone.trim(),
+   address: address.trim(),
+   items,
+   total,
+   status: "pending"
+  });
+
+  if (error) {
+   alert("Could not save order: " + error.message);
+   return;
+  }
+
+  const lines = cart.map(x =>
+   `${x.name} x ${x.qty} = ${money(x.price*x.qty)}`
+  ).join("\n");
+
+  const msg = `Hello NexaBlend Deal & Drop!
+Name: ${customer_name}
+Phone: ${phone}
+Address: ${address}
+Order:
+${lines}
+Total: ${money(total)}`;
+
+  window.location.href =
+   "whatsapp://send?phone=94712230413&text=" +
+   encodeURIComponent(msg);
+
+  cart = [];
+  render();
+
+  alert("Order saved. Press Send in WhatsApp to send your order.");
+ });
+
+ load();
+})();
   const {data,error}=await db
    .from("products")
    .select("*,categories(name)")
