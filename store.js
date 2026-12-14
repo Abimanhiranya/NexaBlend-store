@@ -29,7 +29,7 @@
  }
  async function load(){
   if(!db){$("products").innerHTML='<p class="notice">Setup needed: add your Supabase Project URL and publishable/anon key in config.js. See README.txt.</p>';return;}
-  const {data,error}=await db.from("products").select("*, categories(name)").eq("active",true).order("created_at",{ascending:false});
+  const {data,error}=await db.from("products").select("*").eq("active",true).order("created_at",{ascending:false});
   if(error){$("products").textContent="Could not load products: "+error.message;return;}
   products=data||[];const cats=[...new Set(products.map(p=>p.categories?.name||"Other"))].sort();
   $("category").innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");render();
