@@ -28,7 +28,7 @@
   $("cart-total").textContent="Total: "+money(cart.reduce((s,x)=>s+x.price*x.qty,0));
  }
  async function load(){
-  if(!db){$("products").innerHTML='<p class="notice">Setup needed: add your Supabase Project URL and publishable/anon key in config.js. See README.txt.</p>';return;}
+  console.log("STORE LOAD STARTED");if(!db){$("products").innerHTML='<p class="notice">Setup needed: add your Supabase Project URL and publishable/anon key in config.js. See README.txt.</p>';return;}
   const {data,error}=await db.from("products").select("*").eq("active",true).order("created_at",{ascending:false});
   if(error){$("products").textContent="Could not load products: "+error.message;return;}
   products=data||[];const cats=[...new Set(products.map(p=>p.categories?.name||"Other"))].sort();
