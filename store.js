@@ -233,12 +233,8 @@ Total: ${money(total)}`;
       cart = [];
       render();
 
-      const whatsappURL =
+      window.location.href =
   "https://wa.me/94712230413?text=" +
-  encodeURIComponent(msg);
-
-window.location.href =
-  "https://api.whatsapp.com/send?phone=94712230413&text=" +
   encodeURIComponent(msg);
 
     } catch (error) {
