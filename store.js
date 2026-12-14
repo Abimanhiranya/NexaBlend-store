@@ -92,20 +92,5 @@ Total: ${money(total)}`;
 
  load();
 })();
-  const {data,error}=await db
-   .from("products")
-   .select("*,categories(name)")
-   .eq("active",true)
-   .order("created_at",{ascending:false});
-
-  if(error) throw error;
-
-  products=data||[];
-  const cats=[...new Set(products.map(p=>p.categories?.name).filter(Boolean))].sort();
-  $("category").innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
-  render();
-
- } catch(error) {
-  $("products").textContent="ERROR: "+error.message;
- }
- }
+  
+  
