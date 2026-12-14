@@ -1,4 +1,4 @@
-
+alert("STORE FILE IS WORKING");
 (() => {
   const cfg = window.NEXABLEND_CONFIG;
 
