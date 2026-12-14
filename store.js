@@ -237,7 +237,7 @@ Total: ${money(total)}`;
   "https://wa.me/94712230413?text=" +
   encodeURIComponent(msg);
 
-window.open(whatsappURL, "_blank");
+window.location.assign(whatsappURL);
 
     } catch (error) {
       alert("Order error: " + error.message);
