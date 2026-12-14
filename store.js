@@ -26,46 +26,51 @@
   $("cart-count").textContent=cart.reduce((s,x)=>s+x.qty,0)+" items";
   $("cart-items").innerHTML=cart.length?cart.map(x=>`<div class="cart-line">${esc(x.name)} × ${x.qty} <button class="tiny secondary" data-remove="${x.id}">Remove</button></div>`).join(""):"Your cart is empty.";
   $("cart-total").textContent="Total: "+money(cart.reduce((s,x)=>s+x.price*x.qty,0));
- }
- async function load(){
- try {
-  $("products").textContent="Loading products...";
-  if(!db) throw new Error("Supabase connection is not ready.");
-  const customer_name = prompt("Your full name:");
-  if (!customer_name?.trim()) return;
+ } async function load(){
+  try {
+   $("products").textContent="Loading products...";
 
-  const phone = prompt("Your contact phone number:");
-  if (!phone?.trim()) return;
+   if(!db) throw new Error("Supabase connection is not ready.");
 
-  const address = prompt("Delivery address:");
-  if (!address?.trim()) return;
+   const {data,error} = await db
+    .from("products")
+    .select("*")
+    .eq("active",true)
+    .order("created_at",{ascending:false});
 
-  const total = cart.reduce((s,x) => s+x.price*x.qty,0);
+   if(error) throw error;
 
-  const items = cart.map(x => ({
-   product_id: x.id,
-   name: x.name,
-   price: x.price,
-   quantity: x.qty
-  }));
+   const {data:cats,error:catError} = await db
+    .from("categories")
+    .select("id,name");
 
-  const {error} = await db.from("orders").insert({
-   customer_name: customer_name.trim(),
-   phone: phone.trim(),
-   address: address.trim(),
-   items,
-   total,
-   status: "pending"
-  });
+   const categoryMap = new Map(
+    (cats || []).map(c => [String(c.id),c.name])
+   );
 
-  if (error) {
-   alert("Could not save order: " + error.message);
-   return;
+   products = (data || []).map(p => ({
+    ...p,
+    categories:{
+     name:categoryMap.get(String(p.category_id)) || "Other"
+    }
+   }));
+
+   const names = [...new Set(
+    products.map(p => p.categories.name)
+   )].sort();
+
+   $("category").innerHTML =
+    '<option value="">All categories</option>' +
+    names.map(c =>
+     `<option value="${esc(c)}">${esc(c)}</option>`
+    ).join("");
+
+   render();
+
+  } catch(error) {
+   $("products").textContent="ERROR: "+error.message;
   }
-
-  const lines = cart.map(x =>
-   `${x.name} x ${x.qty} = ${money(x.price*x.qty)}`
-  ).join("\n");
+ }
 
   const msg = `Hello NexaBlend Deal & Drop!
 Name: ${customer_name}
