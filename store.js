@@ -237,11 +237,9 @@ Total: ${money(total)}`;
   "https://wa.me/94712230413?text=" +
   encodeURIComponent(msg);
 
-const link = document.createElement("a");
-link.href = whatsappURL;
-link.target = "_self";
-document.body.appendChild(link);
-link.click();
+window.location.href =
+  "https://api.whatsapp.com/send?phone=94712230413&text=" +
+  encodeURIComponent(msg);
 
     } catch (error) {
       alert("Order error: " + error.message);
