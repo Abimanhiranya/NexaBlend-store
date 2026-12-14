@@ -41,7 +41,7 @@
   if(error) throw error;
 
   products=data||[];
-  const cats=[...new Set(products.map(p=>p.categories?.name||"Other"))].sort();
+  const cats=[...new Set(products.map(p=>p.categories?.name).filter(Boolean))].sort();
   $("category").innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
   render();
 
