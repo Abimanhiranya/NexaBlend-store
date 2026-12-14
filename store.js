@@ -138,6 +138,7 @@
 
     } catch (error) {
       $("products").textContent = "ERROR: " + error.message;
+alert("STORE ERROR: " + error.message);
     }
   }
 
